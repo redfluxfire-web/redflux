@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #F5F1E9;
+  --paper-alt: #EDE6D6;
+  --ink: #1C1410;
+  --ink-soft: #584C40;
+  --ink-faint: #8C8071;
+  --blush: #F2D9CC;
+  --mist: #DCE4E1;
+  --brand: #D6402B;
+  --brass: #B9853A;
+  --line: #E1D8C6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Archivo', sans-serif;
+}
+
+.font-mono-tactical {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ---------------------------------------------------- */
+/* Pill buttons                                          */
+/* ---------------------------------------------------- */
+.btn-dark {
+  background-color: var(--ink);
+  color: var(--paper);
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+.btn-dark:hover {
+  background-color: #33261e;
+  transform: translateY(-1px);
+}
+.btn-dark:active {
+  transform: translateY(0);
+}
+
+.btn-brand {
+  background-color: var(--brand);
+  color: #fff;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+.btn-brand:hover {
+  background-color: var(--brand-dark, #B7331F);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+.btn-outline:hover {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------------------------------------------------- */
+/* Cards & panels                                        */
+/* ---------------------------------------------------- */
+.card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(28, 20, 16, 0.04);
+}
+
+.card-soft {
+  background-color: var(--paper-alt);
+  border: 1px solid var(--line);
+}
+
+.panel-blush {
+  background-color: var(--blush);
+}
+
+.panel-mist {
+  background-color: var(--mist);
+}
+
+.field {
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+}
+.field:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+.field::placeholder {
+  color: var(--ink-faint);
+}
+
+/* Status dot */
+.led {
+  border-radius: 999px;
+  background-color: #3E8E5C;
+}
+.led-live {
+  animation: ledBlink 2.2s infinite;
+}
+@keyframes ledBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.flow-dash {
+  stroke-dasharray: 6 8;
+  animation: flowMove 1.4s linear infinite;
+}
+@keyframes flowMove {
+  to { stroke-dashoffset: -28; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-dash, .led-live {
+    animation: none !important;
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brass);
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
