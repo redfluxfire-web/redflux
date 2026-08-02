@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+    
+  <rect width="800" height="600" fill="#0D1015"/>
+  <rect width="800" height="600" fill="url(#grid)" opacity="0.6"/>
+  <!-- High-contrast Engineering Compliance Matrix Graphic -->
+  <g transform="translate(80, 60)">
+    <!-- Blueprint Frame -->
+    <rect x="0" y="0" width="640" height="480" fill="#131922" rx="16" stroke="#E50914" stroke-width="3"/>
+    
+    <!-- Central Certification Badge -->
+    <circle cx="320" cy="200" r="90" fill="#1C2430" stroke="#B9853A" stroke-width="8"/>
+    <circle cx="320" cy="200" r="75" fill="none" stroke="#E50914" stroke-dasharray="8 6" stroke-width="3"/>
+    <text x="320" y="195" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="extrabold" font-size="22">NBC 2016</text>
+    <text x="320" y="220" text-anchor="middle" fill="#B9853A" font-family="sans-serif" font-weight="bold" font-size="13">FORM B APPROVED</text>
+
+    <!-- Audit Grid Highlights -->
+    <rect x="40" y="340" width="170" height="90" fill="#1A222D" rx="10" stroke="#2C3645"/>
+    <text x="55" y="370" fill="#8C8071" font-family="sans-serif" font-size="11">PUMP FLOW RATE</text>
+    <text x="55" y="398" fill="#FFFFFF" font-family="monospace" font-weight="bold" font-size="18">2,850 LPM</text>
+
+    <rect x="235" y="340" width="170" height="90" fill="#1A222D" rx="10" stroke="#E50914"/>
+    <text x="250" y="370" fill="#E50914" font-family="sans-serif" font-size="11">DISPATCH SLA</text>
+    <text x="250" y="398" fill="#FFFFFF" font-family="monospace" font-weight="bold" font-size="18">&lt; 30 MINS</text>
+
+    <rect x="430" y="340" width="170" height="90" fill="#1A222D" rx="10" stroke="#2C3645"/>
+    <text x="445" y="370" fill="#B9853A" font-family="sans-serif" font-size="11">SITES AUDITED</text>
+    <text x="445" y="398" fill="#FFFFFF" font-family="monospace" font-weight="bold" font-size="18">140+ ACTIVE</text>
+  </g>
+
+  </svg>

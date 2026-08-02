@@ -1,158 +1,113 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import {
-  Wifi, Signal, BatteryFull, MapPin, ChevronUp, Gauge, CheckCircle2,
-  ArrowRight, FileText,
+  ArrowRight, FileText, ShieldCheck, ClipboardCheck
 } from 'lucide-react';
 
 export default function Hero({ onOpenEstimator, onDownloadCapability }) {
   return (
-    <section className="relative pt-32 pb-0 overflow-visible">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+    <section className="relative pt-32 pb-20 overflow-hidden min-h-[85vh] flex flex-col justify-center bg-ink">
+      {/* Full-Bleed Background Container with image_0.png & Dark Overlay */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        <img
+          src="/image_0.png"
+          onError={(e) => { e.target.src = '/image_0.svg'; }}
+          alt="RedFlux Industrial Engineering Backdrop"
+          className="w-full h-full object-cover object-center transform scale-105 filter brightness-90"
+        />
+        {/* Dark Overlay (rgba(0, 0, 0, 0.45)) for optimal readability */}
+        <div
+          className="absolute inset-0 z-1"
+          style={{ backgroundColor: 'rgba(0, 0, 0, 0.45)' }}
+        />
+        {/* Gradient transition to content background at section end */}
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink to-transparent z-2 pointer-events-none" />
+      </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
-          {/* Headline */}
-          <div className="lg:col-span-7">
-            <h1 className="font-display font-extrabold uppercase text-ink leading-[0.9] tracking-tight text-6xl sm:text-7xl lg:text-[5.5rem]">
-              Flowing
-              <br />
-              Safety<span className="text-brand">.</span>
-            </h1>
-            <p className="font-display italic font-semibold text-ink-soft text-3xl sm:text-4xl mt-3">
-              Built to protect.
-            </p>
-          </div>
+          {/* Headline & CTAs with Staggered Entrance Animations */}
+          <div className="lg:col-span-12 space-y-6">
 
-          {/* Phone mockup — overlaps down into the panel below */}
-          <div className="lg:col-span-5 relative z-10 lg:-mb-40 flex justify-center lg:justify-end">
-            <div className="w-[270px] sm:w-[300px]">
-              <div className="rounded-[2.25rem] border-[6px] border-ink bg-ink shadow-2xl">
-                <div className="relative rounded-[1.85rem] overflow-hidden bg-white">
-                  {/* notch */}
-                  <div className="absolute top-2 left-1/2 -translate-x-1/2 w-20 h-5 bg-ink rounded-full z-10" />
+            {/* Primary Headline (Delay: 0.2s) */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-bold uppercase tracking-widest text-white mb-4">
+                <span className="w-2 h-2 rounded-full bg-brand-red animate-pulse" />
+                NBC 2016 Certified Fire Protection
+              </span>
+              <h1 className="font-display font-extrabold uppercase text-white leading-[0.92] tracking-tight text-5xl sm:text-7xl lg:text-[5.5rem] drop-shadow-lg">
+                Flowing Safety<span className="text-brand-red">.</span>
+              </h1>
+            </motion.div>
 
-                  {/* status bar */}
-                  <div className="flex items-center justify-between px-5 pt-4 pb-1 text-[11px] font-semibold text-ink">
-                    <span>9:41</span>
-                    <div className="flex items-center gap-1 text-ink">
-                      <Signal className="w-3 h-3" />
-                      <Wifi className="w-3 h-3" />
-                      <BatteryFull className="w-3.5 h-3.5" />
-                    </div>
-                  </div>
+            {/* Subheadline (Delay: 0.4s) */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <p className="font-display italic font-semibold text-white/90 text-3xl sm:text-4xl drop-shadow-md">
+                Built to protect.
+              </p>
+              <p className="text-white/80 text-base sm:text-lg max-w-xl leading-relaxed mt-3 drop-shadow">
+                We carry the largest catalog of certified suppression hardware in the region.
+                Run our compliance estimator for instant specs or talk to our dispatch team —
+                answering around the clock.
+              </p>
+            </motion.div>
 
-                  {/* header */}
-                  <div className="panel-mist px-5 pt-3 pb-4">
-                    <h3 className="font-display font-bold text-lg text-ink">Field Ops</h3>
-                    <div className="flex gap-4 mt-2.5 text-[11px] font-semibold">
-                      <span className="text-ink border-b-2 border-ink pb-1">ACTIVE</span>
-                      <span className="text-ink-faint pb-1">SCHEDULED</span>
-                      <span className="text-ink-faint pb-1">LOGGED</span>
-                    </div>
-                  </div>
-
-                  {/* body */}
-                  <div className="px-3.5 py-3.5 space-y-3">
-                    <div className="card rounded-2xl p-3.5">
-                      <span className="text-[9px] text-ink-faint uppercase tracking-wide font-semibold">Field tip</span>
-                      <p className="text-xs font-bold text-ink mt-1">Check hydrant cap seals monthly</p>
-                      <p className="text-[10px] text-ink-soft mt-1 leading-relaxed">
-                        Corroded caps cause pressure loss during authority audits.
-                      </p>
-                    </div>
-
-                    <div className="rounded-2xl panel-blush p-3.5">
-                      <div className="flex items-center justify-between">
-                        <h4 className="font-display font-bold text-sm text-ink">Apex Industrial Park</h4>
-                        <div className="w-6 h-6 rounded-full bg-white/70 flex items-center justify-center">
-                          <ChevronUp className="w-3.5 h-3.5 text-ink" />
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-1.5 mt-2.5 text-[10px] text-ink-soft">
-                        <MapPin className="w-3 h-3" /> Sector 12, Industrial Corridor
-                      </div>
-                      <div className="flex items-center justify-between mt-2.5">
-                        <span className="text-[11px] font-semibold text-ink">Jul 24 – Jul 26</span>
-                        <span className="text-[10px] font-semibold bg-white/80 rounded-full px-2.5 py-1">3 engineers</span>
-                      </div>
-                      <div className="mt-3 rounded-xl bg-white/70 p-2.5 flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 rounded-lg bg-brand/10 flex items-center justify-center">
-                            <Gauge className="w-4 h-4 text-brand" />
-                          </div>
-                          <div>
-                            <p className="text-[10px] font-bold text-ink">Pump House Check</p>
-                            <p className="text-[9px] text-ink-faint">Due 2:00 PM</p>
-                          </div>
-                        </div>
-                        <CheckCircle2 className="w-4 h-4 text-ink-faint" />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* bottom nav */}
-                  <div className="flex items-center justify-between px-6 py-3.5 border-t border-line text-[9px] font-semibold text-ink-faint">
-                    <span className="text-ink">Home</span>
-                    <span>Dispatch</span>
-                    <span>Sites</span>
-                    <span>Profile</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Blush panel */}
-        <div className="mt-8 sm:mt-10 panel-blush rounded-[2rem] p-8 sm:p-12 lg:pr-[380px] pb-56 lg:pb-14 relative overflow-hidden">
-          {/* decorative flowing hose line */}
-          <svg
-            className="absolute -bottom-6 left-0 w-full h-40 opacity-30 pointer-events-none"
-            viewBox="0 0 800 160" preserveAspectRatio="none" aria-hidden="true"
-          >
-            <path
-              d="M -20 120 C 100 40, 220 180, 340 90 S 560 -10, 680 80 S 860 140, 900 60"
-              fill="none" stroke="#1C1410" strokeWidth="3" strokeLinecap="round"
-            />
-          </svg>
-
-          <div className="relative max-w-md space-y-6">
-            <p className="text-ink-soft text-base sm:text-lg leading-relaxed">
-              We carry the largest catalog of certified suppression hardware in the region.
-              Run the compliance estimator for an instant spec, or talk to an engineer —
-              our dispatch desk answers around the clock.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4">
+            {/* CTAs (Delay: 0.6s) */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="pt-2 flex flex-wrap items-center gap-4"
+            >
+              {/* Primary CTA with subtle pulsing aura */}
               <button
                 onClick={onOpenEstimator}
-                className="btn-dark rounded-full text-sm font-semibold px-7 py-4 flex items-center gap-2 cursor-pointer group"
+                className="btn-brand bg-brand-red text-white rounded-full text-sm font-bold px-8 py-4 flex items-center gap-2 cursor-pointer cta-pulse shadow-lg hover:bg-red-700 transition-colors"
               >
-                <span>Get Started</span>
+                <span>Request a Site Inspection</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
+
               <button
                 onClick={onDownloadCapability}
-                className="text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink flex items-center gap-2 cursor-pointer"
+                className="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white rounded-full text-sm font-semibold px-6 py-4 flex items-center gap-2 cursor-pointer transition-all"
               >
-                <FileText className="w-4 h-4" />
-                Capability statement
+                <FileText className="w-4 h-4 text-brass-light" />
+                <span>Capability Statement</span>
               </button>
-            </div>
+            </motion.div>
 
-            <div className="pt-4 flex items-center gap-3">
-              <div>
-                <p className="text-sm font-semibold text-ink leading-tight">Certified &amp;</p>
-                <p className="text-sm font-semibold text-ink leading-tight">audited now</p>
+            {/* Trust Badges */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.8 }}
+              className="pt-4 flex items-center gap-4 text-white/90 text-xs font-semibold"
+            >
+              <div className="flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-brand-red" />
+                <span>ISO 9001:2015</span>
               </div>
-              <div className="w-11 h-11 rounded-full border border-ink/25 flex items-center justify-center text-[10px] font-display font-bold text-ink">
-                NBC
+              <span className="text-white/30">•</span>
+              <div className="flex items-center gap-1.5">
+                <ClipboardCheck className="w-4 h-4 text-brass" />
+                <span>NBC 2016 Compliant</span>
               </div>
-              <div className="w-11 h-11 rounded-full border border-ink/25 flex items-center justify-center text-[10px] font-display font-bold text-ink">
-                ISO
-              </div>
-            </div>
+              <span className="text-white/30">•</span>
+              <span>140+ Commercial Sites</span>
+            </motion.div>
+
           </div>
+
         </div>
       </div>
     </section>

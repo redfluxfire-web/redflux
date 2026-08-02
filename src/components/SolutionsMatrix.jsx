@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Building2, Factory, Server, Warehouse, CheckCircle2, FileCheck, ArrowRight } from 'lucide-react';
 
 export default function SolutionsMatrix({ onSelectSolution }) {
@@ -93,22 +94,32 @@ export default function SolutionsMatrix({ onSelectSolution }) {
   const current = solutionDetails[activeTab];
 
   return (
-    <section id="solutions" className="py-24 bg-paper">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="solutions" className="py-24 bg-ink relative overflow-hidden">
+      {/* Ambient dark-theme accent glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,_rgba(214,60,45,0.12),_transparent_55%)] pointer-events-none" />
 
-        <div className="max-w-2xl mb-12">
-          <span className="inline-block text-xs font-bold text-brand uppercase tracking-widest bg-blush rounded-full px-3 py-1">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-2xl mb-12"
+        >
+          <span className="inline-block text-xs font-bold text-brand-red uppercase tracking-widest bg-white/10 border border-white/10 rounded-full px-3 py-1">
             Sector Matrix
           </span>
-          <h2 className="font-display font-extrabold text-4xl sm:text-5xl text-ink tracking-tight mt-4">
+          <h2 className="font-display font-extrabold text-4xl sm:text-5xl text-white tracking-tight mt-4">
             Tailored suppression by facility type
           </h2>
-          <p className="text-ink-soft text-base mt-3 leading-relaxed">
+          <p className="text-white/60 text-base mt-3 leading-relaxed">
             Select an archetype to inspect its recommended hardware configuration, governing codes and risk profile.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Tab selector */}
+        {/* Tab Selector */}
         <div className="flex flex-wrap gap-2">
           {tabs.map((tab) => {
             const Icon = tab.icon;
@@ -118,7 +129,9 @@ export default function SolutionsMatrix({ onSelectSolution }) {
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold cursor-pointer transition-colors ${
-                  isActive ? 'bg-ink text-paper' : 'bg-white border border-line text-ink-soft hover:border-ink/40'
+                  isActive
+                    ? 'bg-brand-red text-white shadow-md'
+                    : 'bg-white/[0.04] border border-white/10 text-white/60 hover:text-white hover:bg-white/10'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -128,43 +141,49 @@ export default function SolutionsMatrix({ onSelectSolution }) {
           })}
         </div>
 
-        {/* Detail card */}
-        <div className="card rounded-[1.75rem] mt-6 overflow-hidden">
+        {/* Detail Card with Motion */}
+        <motion.div
+          key={activeTab}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="rounded-[1.75rem] mt-6 overflow-hidden bg-white/[0.04] border border-white/10 backdrop-blur-sm shadow-xl"
+        >
           <div className="grid grid-cols-1 lg:grid-cols-12">
 
             <div className="lg:col-span-7 p-6 sm:p-10 space-y-6">
-              <span className="inline-block text-xs font-semibold text-brand bg-blush rounded-full px-3 py-1">
+              <span className="inline-block text-xs font-semibold text-brand-red bg-white/10 border border-white/10 rounded-full px-3 py-1">
                 {current.riskProfile}
               </span>
 
               <div>
-                <h3 className="text-2xl sm:text-3xl font-display font-bold text-ink tracking-tight">
+                <h3 className="text-2xl sm:text-3xl font-display font-bold text-white tracking-tight">
                   {current.title}
                 </h3>
-                <p className="text-ink-soft text-sm sm:text-base mt-2 leading-relaxed">
+                <p className="text-white/60 text-sm sm:text-base mt-2 leading-relaxed">
                   {current.tagline}
                 </p>
               </div>
 
               <div className="space-y-1">
-                <h4 className="text-xs font-bold text-ink-faint uppercase tracking-widest mb-2">
+                <h4 className="text-xs font-bold text-white/40 uppercase tracking-widest mb-2">
                   Recommended hardware
                 </h4>
                 {current.recommendedHardware.map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-3 py-2.5 border-b border-line last:border-0">
+                  <div key={idx} className="flex items-start gap-3 py-2.5 border-b border-white/10 last:border-0">
                     <CheckCircle2 className="w-4 h-4 text-brass shrink-0 mt-0.5" />
-                    <span className="text-sm text-ink">{item}</span>
+                    <span className="text-sm text-white/80">{item}</span>
                   </div>
                 ))}
               </div>
 
               <div>
-                <h4 className="text-xs font-bold text-ink-faint uppercase tracking-widest mb-2.5">
+                <h4 className="text-xs font-bold text-white/40 uppercase tracking-widest mb-2.5">
                   Governing codes
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {current.complianceCodes.map((code) => (
-                    <span key={code} className="px-3 py-1.5 rounded-full bg-paper-alt text-xs font-semibold text-ink-soft">
+                    <span key={code} className="px-3 py-1.5 rounded-full bg-white/10 border border-white/10 text-xs font-semibold text-white/70">
                       {code}
                     </span>
                   ))}
@@ -172,31 +191,33 @@ export default function SolutionsMatrix({ onSelectSolution }) {
               </div>
             </div>
 
-            <div className="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-line p-6 sm:p-10 panel-mist space-y-6">
-              <div className="grid grid-cols-2 gap-3">
-                {Object.entries({
-                  'Pump Capacity': current.specHighlights.pumpCapacity,
-                  'Response Time': current.specHighlights.responseSpeed,
-                  'Suppression Type': current.specHighlights.containmentType,
-                  'Coverage Rating': current.specHighlights.coverageArea,
-                }).map(([label, val]) => (
-                  <div key={label} className="bg-white rounded-2xl p-4">
-                    <span className="text-[10px] text-ink-faint font-semibold uppercase block">{label}</span>
-                    <span className="text-sm font-bold text-ink mt-1 block leading-snug">{val}</span>
-                  </div>
-                ))}
-              </div>
+            <div className="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-white/10 p-6 sm:p-10 bg-white/[0.02] space-y-6 flex flex-col justify-between">
+              <div className="space-y-6">
+                <div className="grid grid-cols-2 gap-3">
+                  {Object.entries({
+                    'Pump Capacity': current.specHighlights.pumpCapacity,
+                    'Response Time': current.specHighlights.responseSpeed,
+                    'Suppression Type': current.specHighlights.containmentType,
+                    'Coverage Rating': current.specHighlights.coverageArea,
+                  }).map(([label, val]) => (
+                    <div key={label} className="bg-white/[0.06] border border-white/10 rounded-2xl p-4 shadow-sm">
+                      <span className="text-[10px] text-white/40 font-semibold uppercase block">{label}</span>
+                      <span className="text-sm font-bold text-white mt-1 block leading-snug">{val}</span>
+                    </div>
+                  ))}
+                </div>
 
-              <div className="bg-white rounded-2xl p-4 border-l-4 border-brand">
-                <span className="text-brand text-[11px] font-bold uppercase tracking-wide block mb-1">
-                  Integration note
-                </span>
-                <p className="text-xs text-ink-soft leading-relaxed">{current.diagramNote}</p>
+                <div className="bg-white/[0.06] border border-white/10 rounded-2xl p-4 border-l-4 border-l-brand-red shadow-sm">
+                  <span className="text-brand-red text-[11px] font-bold uppercase tracking-wide block mb-1">
+                    Integration note
+                  </span>
+                  <p className="text-xs text-white/60 leading-relaxed">{current.diagramNote}</p>
+                </div>
               </div>
 
               <button
                 onClick={() => onSelectSolution(current.title)}
-                className="btn-dark w-full rounded-full text-sm font-semibold py-4 flex items-center justify-center gap-2 cursor-pointer group"
+                className="btn-brand bg-brand-red hover:bg-red-700 text-white w-full rounded-full text-sm font-semibold py-4 flex items-center justify-center gap-2 cursor-pointer transition-colors mt-4 shadow-md group"
               >
                 <FileCheck className="w-4 h-4" />
                 <span>Request Design For This Sector</span>
@@ -205,7 +226,7 @@ export default function SolutionsMatrix({ onSelectSolution }) {
             </div>
 
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

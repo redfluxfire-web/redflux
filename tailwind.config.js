@@ -23,6 +23,7 @@ export default {
         },
         brand: {
           DEFAULT: '#D6402B',
+          red: '#E50914',
           dark: '#B7331F',
         },
         brass: {

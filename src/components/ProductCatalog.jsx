@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { Download, ShieldCheck, Cpu, Flame, Droplets, Zap, CheckCircle2 } from 'lucide-react';
 
 export default function ProductCatalog({ onOpenSpecModal }) {
@@ -90,32 +91,50 @@ export default function ProductCatalog({ onOpenSpecModal }) {
   ];
 
   return (
-    <section id="catalog" className="py-24 bg-paper">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="catalog" className="py-24 bg-ink relative overflow-hidden">
+      {/* Ambient dark-theme accent glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_0%,_rgba(214,60,45,0.12),_transparent_55%)] pointer-events-none" />
 
-        <div className="max-w-2xl mb-12">
-          <span className="inline-block text-xs font-bold text-brand uppercase tracking-widest bg-blush rounded-full px-3 py-1">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-2xl mb-12"
+        >
+          <span className="inline-block text-xs font-bold text-brand-red uppercase tracking-widest bg-white/10 border border-white/10 rounded-full px-3 py-1">
             Equipment Portfolio
           </span>
-          <h2 className="font-display font-extrabold text-4xl sm:text-5xl text-ink tracking-tight mt-4">
+          <h2 className="font-display font-extrabold text-4xl sm:text-5xl text-white tracking-tight mt-4">
             Systems &amp; hardware catalog
           </h2>
-          <p className="text-ink-soft text-base mt-3 leading-relaxed">
+          <p className="text-white/60 text-base mt-3 leading-relaxed">
             Certified commercial fire protection equipment, hydraulic valves, addressable detection nodes and clean gas suppression cylinders.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {products.map((product) => {
+        {/* Product Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {products.map((product, idx) => {
             const Icon = product.icon;
             return (
-              <div key={product.id} className="card rounded-[1.5rem] p-6 flex flex-col justify-between">
+              <motion.div
+                key={product.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-30px' }}
+                transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="rounded-[1.5rem] p-6 flex flex-col justify-between service-card-hover bg-white/[0.04] border border-white/10 backdrop-blur-sm"
+              >
                 <div>
                   <div className="flex items-center justify-between">
-                    <div className="w-11 h-11 rounded-2xl panel-mist flex items-center justify-center">
-                      <Icon className="w-5 h-5 text-ink" />
+                    <div className="w-11 h-11 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center">
+                      <Icon className="w-5 h-5 text-white" />
                     </div>
-                    <span className="text-[10px] font-semibold text-ink-faint bg-paper-alt rounded-full px-2.5 py-1">
+                    <span className="text-[10px] font-semibold text-white/50 bg-white/10 border border-white/10 rounded-full px-2.5 py-1">
                       {product.code}
                     </span>
                   </div>
@@ -124,18 +143,18 @@ export default function ProductCatalog({ onOpenSpecModal }) {
                     <span className="text-[10px] font-bold text-brass uppercase tracking-wider">
                       {product.category}
                     </span>
-                    <h3 className="text-base font-display font-bold text-ink leading-snug tracking-tight">
+                    <h3 className="text-base font-display font-bold text-white leading-snug tracking-tight">
                       {product.title}
                     </h3>
                   </div>
 
-                  <p className="text-xs text-ink-soft mt-3 leading-relaxed">{product.description}</p>
+                  <p className="text-xs text-white/60 mt-3 leading-relaxed">{product.description}</p>
 
-                  <div className="mt-4 pt-4 border-t border-line space-y-2">
+                  <div className="mt-4 pt-4 border-t border-white/10 space-y-2">
                     <ul className="space-y-1.5">
                       {product.specs.map((spec, i) => (
-                        <li key={i} className="text-[11px] text-ink-soft flex items-start gap-2">
-                          <CheckCircle2 className="w-3 h-3 text-brass shrink-0 mt-0.5" />
+                        <li key={i} className="text-[11px] text-white/60 flex items-start gap-2">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-brass shrink-0 mt-0.5" />
                           <span>{spec}</span>
                         </li>
                       ))}
@@ -143,16 +162,16 @@ export default function ProductCatalog({ onOpenSpecModal }) {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-line">
+                <div className="mt-6 pt-4 border-t border-white/10">
                   <button
                     onClick={() => onOpenSpecModal(product)}
-                    className="btn-outline w-full rounded-full text-xs font-semibold py-3 flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full rounded-full text-xs font-semibold py-3 flex items-center justify-center gap-2 cursor-pointer bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-colors"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Download PDF Spec Sheet</span>
                   </button>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

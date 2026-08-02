@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+    
+  <rect width="800" height="500" fill="#111418"/>
+  <defs>
+    <radialGradient id="sprayGlow" cx="50%" cy="60%" r="50%">
+      <stop offset="0%" stop-color="#DCE4E1" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#111418" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sprayGlow)"/>
+  <!-- Sprinkler Nozzle Array -->
+  <g transform="translate(400, 200)">
+    <!-- Threaded Nipple -->
+    <rect x="-25" y="-120" width="50" height="60" fill="#B9853A" rx="4"/>
+    <!-- Frame Arms -->
+    <path d="M -45 -60 L -45 10 C -45 50, 0 80, 0 80 C 0 80, 45 50, 45 10 L 45 -60 Z" fill="none" stroke="#B9853A" stroke-width="10"/>
+    <!-- Glass Bulb Red -->
+    <rect x="-8" y="-40" width="16" height="80" fill="#E50914" rx="8"/>
+    <rect x="-4" y="-30" width="8" height="60" fill="#FF6B6B" rx="4"/>
+    <!-- Deflector Plate -->
+    <path d="M -60 85 L 60 85 L 50 100 L -50 100 Z" fill="#B9853A"/>
+    <!-- Spray Pattern Rays -->
+    <g opacity="0.6" stroke="#DCE4E1" stroke-width="2" stroke-dasharray="6 6">
+      <line x1="-50" y1="100" x2="-220" y2="250"/>
+      <line x1="-25" y1="100" x2="-110" y2="260"/>
+      <line x1="0" y1="100" x2="0" y2="270"/>
+      <line x1="25" y1="100" x2="110" y2="260"/>
+      <line x1="50" y1="100" x2="220" y2="250"/>
+    </g>
+  </g>
+  <rect x="30" y="420" width="270" height="45" fill="#1A1F26" rx="8" stroke="#B9853A" stroke-width="1.5"/>
+  <text x="45" y="447" fill="#FFFFFF" font-family="sans-serif" font-weight="bold" font-size="14">AUTOMATIC SPRINKLER ARRAY</text>
+
+  </svg>

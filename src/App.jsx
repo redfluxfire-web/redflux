@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import SolutionsMatrix from './components/SolutionsMatrix';
+import CoreServices from './components/CoreServices';
 import ComplianceEstimator from './components/ComplianceEstimator';
 import ProductCatalog from './components/ProductCatalog';
 import AMCServices from './components/AMCServices';
+import SolutionsMatrix from './components/SolutionsMatrix';
 import Footer from './components/Footer';
 import QuoteModal from './components/QuoteModal';
 import SpecSheetModal from './components/SpecSheetModal';
@@ -70,7 +71,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-paper text-ink selection:bg-brand selection:text-white font-body antialiased">
+    <div className="min-h-screen bg-ink text-white selection:bg-brand-red selection:text-white font-body antialiased">
       
       {/* Navigation Header */}
       <Navbar onOpenQuoteModal={() => handleOpenQuoteModal()} />
@@ -81,17 +82,25 @@ export default function App() {
           onOpenEstimator={scrollToEstimator}
           onDownloadCapability={handleDownloadCapability}
         />
-        <SolutionsMatrix
-          onSelectSolution={handleSelectSolution}
+        
+        <CoreServices
+          onOpenQuoteModal={() => handleOpenQuoteModal()}
         />
+
         <ComplianceEstimator
           onRequestQuote={(data) => handleOpenQuoteModal(data)}
         />
+
         <ProductCatalog
           onOpenSpecModal={handleOpenSpecModal}
         />
+
         <AMCServices
           onOpenQuoteModal={() => handleOpenQuoteModal()}
+        />
+
+        <SolutionsMatrix
+          onSelectSolution={handleSelectSolution}
         />
       </main>
 
@@ -113,9 +122,9 @@ export default function App() {
 
       {/* Dynamic Toast Feedback Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 card rounded-2xl bg-paper px-5 py-4 flex items-center gap-3 text-xs font-semibold text-ink animate-fadeIn">
-          <span className="w-2 h-2 rounded-full led led-live"></span>
-          <CheckCircle2 className="w-4 h-4 text-brand" />
+        <div className="fixed bottom-6 right-6 z-50 rounded-2xl bg-[#140E0B] px-5 py-4 flex items-center gap-3 text-xs font-semibold text-white animate-fadeIn shadow-2xl border border-white/10">
+          <span className="w-2 h-2 rounded-full led led-live bg-brand-red"></span>
+          <CheckCircle2 className="w-4 h-4 text-brand-red" />
           <span>{toastMessage}</span>
         </div>
       )}

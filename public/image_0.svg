@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+    
+  <defs>
+    <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0D10"/>
+      <stop offset="40%" stop-color="#14181D"/>
+      <stop offset="100%" stop-color="#1C1410"/>
+    </linearGradient>
+    <radialGradient id="redGlow" cx="20%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#E50914" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#E50914" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="brassGlow" cx="80%" cy="70%" r="40%">
+      <stop offset="0%" stop-color="#B9853A" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#B9853A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="1920" height="1080" fill="url(#heroBg)"/>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+  
+  <!-- Atmospheric Glows -->
+  <rect width="1920" height="1080" fill="url(#redGlow)"/>
+  <rect width="1920" height="1080" fill="url(#brassGlow)"/>
+
+  <!-- High-contrast Pipe Engineering Visuals -->
+  <g opacity="0.6" stroke-width="24" stroke-linecap="round">
+    <!-- Main Header Pipe Red -->
+    <path d="M -100 350 L 800 350 C 950 350, 1050 450, 1050 600 L 1050 1200" fill="none" stroke="#E50914" />
+    <!-- Secondary Pressure Line -->
+    <path d="M 400 -100 L 400 450 C 400 550, 500 650, 650 650 L 2000 650" fill="none" stroke="#D6402B" stroke-opacity="0.7" stroke-dasharray="20 10"/>
+    <!-- Brass Bypass Line -->
+    <path d="M 1200 -50 L 1200 400 C 1200 500, 1300 550, 1450 550 L 2000 550" fill="none" stroke="#B9853A" stroke-opacity="0.8"/>
+  </g>
+
+  <!-- Industrial Flanges & Valve Gauges -->
+  <g transform="translate(800, 350)">
+    <circle cx="0" cy="0" r="45" fill="#14181D" stroke="#E50914" stroke-width="6"/>
+    <circle cx="0" cy="0" r="30" fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="2"/>
+    <circle cx="0" cy="0" r="10" fill="#E50914"/>
+    <!-- Pressure gauge dial ticks -->
+    <path d="M 0 -22 L 0 -15 M 15 0 L 22 0 M -22 0 L -15 0 M 11 -11 L 16 -16" stroke="#B9853A" stroke-width="3"/>
+  </g>
+
+  <g transform="translate(1050, 600)">
+    <circle cx="0" cy="0" r="55" fill="#14181D" stroke="#B9853A" stroke-width="8"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#E50914" stroke-width="3"/>
+    <circle cx="0" cy="0" r="14" fill="#B9853A"/>
+  </g>
+
+  <!-- Technical Overlay Lines & Blueprint Metadata -->
+  <g opacity="0.3">
+    <line x1="100" y1="200" x2="1800" y2="200" stroke="#FFFFFF" stroke-dasharray="5 5"/>
+    <line x1="100" y1="880" x2="1800" y2="880" stroke="#FFFFFF" stroke-dasharray="5 5"/>
+    <text x="120" y="180" fill="#FFFFFF" font-family="monospace" font-size="14" letter-spacing="3">REDFLUX HIGH-PRESSURE SUPPRESSION MATRIX // NBC 2016 COMPLIANT</text>
+    <text x="1400" y="860" fill="#FFFFFF" font-family="monospace" font-size="14" letter-spacing="3">SYSTEM STATUS: 2850 LPM @ 16 BAR ACTIVE</text>
+  </g>
+
+  </svg>

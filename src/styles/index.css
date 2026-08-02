@@ -5,16 +5,17 @@
 @tailwind utilities;
 
 :root {
-  --paper: #F5F1E9;
-  --paper-alt: #EDE6D6;
+  --paper: #1C1410;
+  --paper-alt: #140E0B;
   --ink: #1C1410;
-  --ink-soft: #584C40;
-  --ink-faint: #8C8071;
-  --blush: #F2D9CC;
-  --mist: #DCE4E1;
+  --ink-soft: rgba(255, 255, 255, 0.6);
+  --ink-faint: rgba(255, 255, 255, 0.4);
+  --blush: rgba(229, 9, 20, 0.15);
+  --mist: rgba(255, 255, 255, 0.05);
   --brand: #D6402B;
+  --brand-red: #E50914;
   --brass: #B9853A;
-  --line: #E1D8C6;
+  --line: rgba(255, 255, 255, 0.1);
 }
 
 * {
@@ -23,11 +24,13 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--ink);
+  color: #FFFFFF;
 }
 
 body {
-  background-color: var(--paper);
-  color: var(--ink);
+  background-color: var(--ink);
+  color: #FFFFFF;
   font-family: 'Inter', sans-serif;
   overflow-x: hidden;
 }
@@ -44,12 +47,14 @@ body {
 /* Pill buttons                                          */
 /* ---------------------------------------------------- */
 .btn-dark {
-  background-color: var(--ink);
-  color: var(--paper);
-  transition: background-color 0.15s ease, transform 0.1s ease;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
 }
 .btn-dark:hover {
-  background-color: #33261e;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
   transform: translateY(-1px);
 }
 .btn-dark:active {
@@ -57,59 +62,64 @@ body {
 }
 
 .btn-brand {
-  background-color: var(--brand);
+  background-color: var(--brand-red);
   color: #fff;
   transition: background-color 0.15s ease, transform 0.1s ease;
 }
 .btn-brand:hover {
-  background-color: var(--brand-dark, #B7331F);
+  background-color: #B7331F;
   transform: translateY(-1px);
 }
 
 .btn-outline {
   background-color: transparent;
-  color: var(--ink);
-  border: 1.5px solid var(--ink);
-  transition: background-color 0.15s ease, transform 0.1s ease;
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
 }
 .btn-outline:hover {
-  background-color: var(--ink);
-  color: var(--paper);
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #FFFFFF;
 }
 
 /* ---------------------------------------------------- */
-/* Cards & panels                                        */
+/* Cards & panels (Dark Glass Aesthetic)                 */
 /* ---------------------------------------------------- */
 .card {
-  background-color: #FFFFFF;
-  border: 1px solid var(--line);
-  box-shadow: 0 1px 2px rgba(28, 20, 16, 0.04);
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
 }
 
 .card-soft {
-  background-color: var(--paper-alt);
-  border: 1px solid var(--line);
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
 }
 
 .panel-blush {
-  background-color: var(--blush);
+  background-color: rgba(229, 9, 20, 0.08);
+  border: 1px solid rgba(229, 9, 20, 0.25);
 }
 
 .panel-mist {
-  background-color: var(--mist);
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .field {
-  background-color: #FFFFFF;
-  border: 1.5px solid var(--line);
-  color: var(--ink);
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
 }
 .field:focus {
   outline: none;
-  border-color: var(--ink);
+  border-color: var(--brand-red);
 }
 .field::placeholder {
-  color: var(--ink-faint);
+  color: rgba(255, 255, 255, 0.4);
 }
 
 /* Status dot */
@@ -144,7 +154,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid var(--brand);
+  outline: 2px solid var(--brand-red);
   outline-offset: 2px;
 }
 
@@ -152,14 +162,14 @@ textarea:focus-visible {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--paper);
+  background: var(--ink);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--line);
+  background: rgba(255, 255, 255, 0.15);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--brass);
+  background: rgba(255, 255, 255, 0.3);
 }
 
 .animate-fadeIn {
@@ -168,4 +178,54 @@ textarea:focus-visible {
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+/* CTA Pulse Aura Animation */
+@keyframes ctaPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgba(229, 9, 20, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(229, 9, 20, 0);
+  }
+}
+
+.cta-pulse {
+  animation: ctaPulse 2s infinite;
+  will-change: box-shadow;
+}
+
+/* Service Card Hover Accent Line Trace & Elevation */
+.service-card-hover {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  will-change: transform, box-shadow;
+}
+
+.service-card-hover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: #E50914;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 10;
+  will-change: transform;
+}
+
+.service-card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+}
+
+.service-card-hover:hover::before {
+  transform: scaleX(1);
 }
