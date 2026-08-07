@@ -9,11 +9,11 @@ export default function CoreServices({ onOpenQuoteModal }) {
       title: 'Hydrant Systems & Risers',
       category: 'Hydraulic Suppression',
       code: 'IS 5290 / UL LISTED',
-      description: 'Single and double-outlet gunmetal & stainless steel landing valves with 16-bar hydrostatic rating and instantaneous hose outlets.',
+      description: '',
       image: '/services/hydrant_systems.png',
       svgFallback: '/services/hydrant_systems.svg',
       icon: Droplets,
-      specs: ['16 Bar Hydrostatic Rating', '63mm Instantaneous Outlets', 'Cast Iron Epoxy Handwheel'],
+      specs: [],
     },
     {
       id: 'sprinklers',
@@ -24,7 +24,7 @@ export default function CoreServices({ onOpenQuoteModal }) {
       image: '/services/sprinklers.png',
       svgFallback: '/services/sprinklers.svg',
       icon: Shield,
-      specs: ['Quick-Response Bulb (68°C)', 'ESFR K-17 & K-25 Rated', 'Pre-Action Dry Valve Array'],
+      specs: [],
     },
     {
       id: 'alarm-panels',
@@ -35,7 +35,7 @@ export default function CoreServices({ onOpenQuoteModal }) {
       image: '/services/alarm_panels.png',
       svgFallback: '/services/alarm_panels.svg',
       icon: Radio,
-      specs: ['254 Addressable Devices/Loop', 'Modbus RTU & BACnet Telemetry', 'Dual-Chamber Optical Smoke'],
+      specs: [],
     },
     {
       id: 'pump-rooms',
@@ -46,7 +46,7 @@ export default function CoreServices({ onOpenQuoteModal }) {
       image: '/services/pump_rooms.png',
       svgFallback: '/services/pump_rooms.svg',
       icon: Cpu,
-      specs: ['1,620 - 5,000 LPM Capacity', 'Auto PLC Diesel Engine Starter', 'Heavy Structural Skid Frame'],
+      specs: [],
     },
   ];
 
@@ -69,10 +69,10 @@ export default function CoreServices({ onOpenQuoteModal }) {
             Core Turnkey Capabilities
           </span>
           <h2 className="font-display font-extrabold text-4xl sm:text-5xl text-white tracking-tight mt-4">
-            Certified Fire Protection Engineering
+            Our Core Services
           </h2>
           <p className="text-white/60 text-base mt-3 leading-relaxed">
-            Full lifecycle EPC engineering, hydraulic calculations, equipment supply, and statutory authority testing across commercial and industrial facilities.
+            Complete Fire Protection, Engineered for real - World Safety
           </p>
         </motion.div>
 
@@ -99,7 +99,7 @@ export default function CoreServices({ onOpenQuoteModal }) {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
-                    
+
                     {/* Top Overlay Badge */}
                     <div className="absolute top-3 right-3">
                       <span className="text-[10px] font-bold text-white/80 bg-ink/70 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
@@ -123,9 +123,6 @@ export default function CoreServices({ onOpenQuoteModal }) {
                     <h3 className="font-display font-bold text-lg text-white group-hover:text-brand-red transition-colors leading-tight">
                       {service.title}
                     </h3>
-                    <p className="text-xs text-white/60 leading-relaxed">
-                      {service.description}
-                    </p>
 
                     {/* Specs Checklist */}
                     <div className="pt-3 border-t border-white/10 space-y-2">
@@ -140,13 +137,12 @@ export default function CoreServices({ onOpenQuoteModal }) {
                 </div>
 
                 {/* Card Action Footer */}
-                <div className="px-6 pb-6 pt-2">
+                <div className="px-6 pb-6 pt-2 flex justify-center">
                   <button
                     onClick={onOpenQuoteModal}
-                    className="w-full rounded-full bg-white/10 hover:bg-brand-red text-white text-xs font-semibold py-3 px-4 flex items-center justify-center gap-2 transition-all cursor-pointer group/btn border border-white/10"
+                    className="w-12 h-12 rounded-full bg-white/10 hover:bg-brand-red text-white flex items-center justify-center transition-all cursor-pointer group/btn border border-white/10"
                   >
-                    <span>Request Spec & Quote</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                   </button>
                 </div>
               </motion.div>
